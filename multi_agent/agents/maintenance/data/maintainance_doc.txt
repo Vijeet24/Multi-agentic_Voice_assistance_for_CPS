@@ -1,0 +1,11 @@
+Cognex camera checks
+
+Use the live icps/cognex sample before deciding the camera needs attention. enableLogic is the online bit. cognexError and cognexErrorID come from the camera status word. inspectionComplete, inspectionID, and inspectionResults describe the latest inspection. If enableLogic is false, the camera is offline to the PLC. If cognexError is true, record cognexErrorID and the inspection ID, then follow the site maintenance procedure for that error ID. This assistant does not trigger, reset, or otherwise command the camera.
+
+RFID reader checks
+
+On icps/rfid, readDataAvail means a tag payload is present and readError plus readErrorMsg describe a failed read. enableLogic on each reader mirrors the connected bit. A false connected bit means that reader is not present on input byte 1. Do not send a read or write request from this assistant.
+
+CNC door and chuck
+
+cnc/status is informational. doorUp, doorDown, doorMoving, chuckClamped, and chuckUnclamped describe the last published bits. machineReady is derived from the cycle-done bit in the lab publisher. Air-blower state is reported only. Do not move the door, chuck, or blower from this interface.

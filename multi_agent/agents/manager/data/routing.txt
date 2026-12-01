@@ -1,0 +1,8 @@
+The manager does not own a plant data source. It picks one specialist:
+
+connection for network path and IP questions
+software for workstation and application questions
+maintenance for service guidance
+realtime for the latest MQTT sample
+historical for logged metrics
+visualization for a chart of the historical file

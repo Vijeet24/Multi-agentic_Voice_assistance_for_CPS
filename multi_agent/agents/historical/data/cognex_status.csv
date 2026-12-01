@@ -1,0 +1,17 @@
+timestamp,triggerEnable,trigger,triggerAck,acquisitionID,reset,inspectionComplete,inspectionID,inspectionResults,inspectionResultsAccepted,inspectionResultsCode,enableLogic,cognexError,cognexErrorID,readStartTime
+1793199804242,True,False,False,28814,False,False,28784,0,True,0,True,False,0,1793199804242
+1793199805338,True,False,False,28814,False,False,28784,0,True,0,True,False,0,1793199805338
+1793199806446,True,False,False,28814,False,False,28784,0,True,0,True,False,0,1793199806446
+1793199807555,True,False,False,28814,False,False,28784,0,True,0,True,False,0,1793199807555
+1793199808663,True,False,False,28814,False,False,28784,0,True,0,True,False,0,1793199808663
+1793199809773,True,False,False,28814,False,False,28784,0,True,0,True,False,0,1793199809773
+1793199810881,True,False,False,28814,False,False,28784,0,True,0,True,False,0,1793199810881
+1793199811990,True,False,False,28814,False,False,28784,0,True,0,True,False,0,1793199811990
+1793199813100,True,False,False,28814,False,False,28784,0,True,0,True,False,0,1793199813100
+1793199814209,True,False,False,28814,False,False,28784,0,True,0,True,False,0,1793199814209
+1793199815318,True,False,False,28814,False,False,28784,0,True,0,True,False,0,1793199815318
+1793199816404,True,False,False,28814,False,False,28784,0,True,0,True,False,0,1793199816404
+1793199817517,True,False,False,28814,False,False,28784,0,True,0,True,False,0,1793199817517
+1793199818631,True,False,False,28814,False,False,28784,0,True,0,True,False,0,1793199818631
+1793199819739,True,False,False,28814,False,False,28784,0,True,0,True,False,0,1793199819739
+1793199820848,True,False,False,28814,False,False,28784,0,True,0,True,False,0,1793199820848

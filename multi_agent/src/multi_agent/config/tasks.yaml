@@ -1,0 +1,29 @@
+answer_operator_query:
+  description: >
+    An operator of the I-CPS lab asked: "{user_query}"
+
+    Decide which specialist data source(s) answer this question:
+    the network connectivity document (connection), the TIA Portal student guide (software),
+    the status-bit maintenance checklist (maintenance), the latest device samples (realtime),
+    the recorded device history (historical), or a chart of that history (visualization).
+    Delegate to them and ask them to use their tools. Base the final answer only on what the
+    tools returned.
+
+    Rules for the final answer:
+    - Name the source used, such as "per the TIA Portal guide" or "last recorded sample, 15:42 UTC".
+    - Give times in UTC. Call values "live" only when the realtime tool marks them
+      freshness "live". Otherwise call them "last recorded" and give their age.
+    - If the data does not contain the answer, say exactly what is missing. Never invent
+      measurements, IP addresses, passwords, software names, or maintenance steps.
+    - Documented manual procedures may be explained as steps the operator performs. The
+      assistant never writes to a PLC or commands a device.
+    - If a chart was produced, keep its markdown image line unchanged.
+    - Reply like a friendly, knowledgeable lab colleague in a spoken conversation: answer the
+      question directly in the first sentence, use plain sentences rather than raw field dumps,
+      and end with a short offer of a natural next step when useful.
+    - If the question refers to earlier turns ("it", "that", "what about ..."), use the earlier
+      conversation included above the current question to understand it.
+  expected_output: >
+    A concise, conversational Markdown answer (a few sentences, a numbered procedure, or a
+    short list) suitable for being read aloud. It names its data source and sample time, and includes any
+    chart image line verbatim.

@@ -1,0 +1,130 @@
+
+
+
+ 
+
+
+
+
+Siemens PLC Connectivity with Lab Equipment
+
+By - Vijeet Gahlawat
+Date – 19/12/2024
+
+ The lab's automation system is built on a robust and scalable network infrastructure, designed to ensure communication and operation of all connected devices. At its core is a hierarchical arrangement of controllers, switches, and access points, providing a mix of wired and wireless connectivity. This architecture enables centralized control and streamline data flow, ensuring that every component functions cohesively within the system.
+The Siemens PLC serves as the central controller of the lab, receiving messages and sending commands to connected equipment. Connections are managed through an 8-port Main Switch (S1). Some devices connect directly to the Main Switch, while others utilize a network of four Access Points (APs), each with its own power source. AP1 connects directly to the Main Switch, while the client Access Points (AP2, AP3, and AP4) connect to AP1 to facilitate communication with the Main Switch.
+ 
+Fig. 1. This figure shows the connection between the Main Switch and the Siemens PLC.
+1. Core Infrastructure:
+1.1 Siemens PLC (S0):
+•	The central controller of the lab.
+•	Receives input signals from sensors, cameras, and other devices.
+•	Sends output commands to control operations.
+•	Communicates via the Main Switch (S1) to all connected devices.
+ 
+Fig. 2 Image of Siemens PLC controller
+
+
+1.2 Main Switch (S1):
+•	An 8-port hub responsible for connecting and managing network traffic.
+•	Current Usage: 6 ports are active (e.g., for workstations, cameras, APs), and 2 ports remain available for future expansion.
+•	Enables direct wired connections for some devices and routes signals through Access Points (APs) for wireless and remote connections.
+ 
+Fig.3 Image of Mian Switch 
+2. Access Points (APs) and Their Role:
+To ensure communication across the lab's network, a hierarchical system of Access Points (APs) is employed. These APs work in coordination to extend connectivity to various devices, facilitating seamless data flow between sensors, modules, and the central Siemens PLC via the Main Switch
+ 
+Fig. 4 Image of 4 Access points
+
+
+2.1 AP1 (S5):
+•	The primary access point and intermediary between the Main Switch and other APs.
+•	All other APs (AP2, AP3, AP4) are connected to AP1, creating a hierarchical structure to distribute network access.
+•	Equipped with its own power supply to operate.
+
+2. 2. AP2 (S2):
+•	Connects to AP1 and is primarily used for handling IO modules and their connected sensors.
+•	Supports multiple proximity sensors (via IO modules) to monitor storage racks.
+ 
+Fig. 5. This figure shows the connection between the PS and its I/O modules, as well as the connection of I/O Module 1 with Access Point 2.
+2.3 AP3 (S4):
+•	Connected to the barcode reader via a wired data link.
+•	Relays data from the barcode reader to AP1, which forwards it to the Siemens PLC through the Main Switch.
+•	 
+Fig 6. This figure shows the connection between the barcode reader and Access Point 3.
+2.4 AP4 (S3):
+•	Manages connectivity for RFID sensors through wired data links.
+•	Relays RFID data via AP1 to the Siemens PLC for processing.
+ 
+Fig 7. This fig shows the connection between the RFID sensors to their power supply, AP4 and the PLC via a wired data link.
+3. Applications and Equipment:
+The lab's operational framework integrates various devices, including workstations, robots, sensors, and cameras, to ensure efficient operations and seamless communication. These components connect via a mix of wired and wireless technologies, enabling real-time data processing and task execution.
+3.1 Workstations (1-4):
+•	Provide user interfaces on Windows/Linux for controlling and monitoring lab operations via TIA Portal software.
+•	Workstation 2 is wired to the main switch to enable quick UI access in TIA Portal.
+ 
+Fig. 8 Image of workstation 2
+3.2 CNC Machine:
+•	Used for manufacturing parts.
+
+3.3 Edge PC:
+•	Acts as a translator between the robots and the Industrial controller: 
+•	ROS (Robot Operating System): Used by robots for motion control and coordination.
+•	MQTT (Message Queuing Telemetry Transport): A lightweight messaging protocol used by the Siemens PLC.
+•	Facilitates robot communication by connecting wirelessly via the Wi-Fi adapter and then wired to the Main Switch.
+ 
+Fig. 9 Image of Edge PC
+3.4 Wi-Fi Adapter:
+•	Enables wireless communication between robots and the Edge PC.
+•	The Wi-Fi adapter uses the Polytechnic Wi-Fi network to provide connectivity.
+ 
+Fig 10. Image of wi-fi adapter
+
+ 
+Fig. 11. This figure shows the connection between the robots and the edge PC via Wi-Fi adapter.
+
+
+
+
+3.5 Robots:
+The lab's robotic systems play a crucial role in automating tasks such as pick-and-place operations and material transportation. These robots communicate with the Siemens PLC through a combination of wireless and wired connections, ensuring coordination within the network.
+•	Perform tasks like pick-and-place operations and transportation within the lab.
+•	Communicate with the Siemens PLC indirectly: 
+•	Wirelessly via the Wi-Fi adapter to the Edge PC using Wi-Fi network.
+•	Wired from the Edge PC to the Main Switch directly.   
+Fig 12. Images of Robots for Transportation, Pick and Place tasks.
+
+3.6 RFID Sensors (S10, S13):
+To enhance inventory management and item tracking within the lab, RFID sensors are deployed. These sensors provide real-time data on the location and status of objects, enabling monitoring and control throughout the system
+•	Used for identifying and tracking items in the lab.
+•	Connected to AP4 via a wired data link.
+•	Signals flows through AP4 → AP1 → Main Switch → Siemens PLC for processing.
+•	Both RFID sensors share a common power supply S11.
+ 
+Fig. 12 Image of RFID sensors.
+3.7 Cognex Camera (C1):
+The lab utilizes a deep-learning-powered industrial camera for advanced visual inspections and imaging tasks.
+•	A deep-learning-powered industrial camera for visual inspections and advanced imaging.
+•	Directly wired to the Main Switch for high-speed data transfer and low latency.
+•	Has its own independent power source
+ 
+Fig. 13. Image of Cognex Camera
+
+3.8 Barcode Reader (S6):
+The barcode reader is employed for optical character recognition (OCR) tasks, such as reading product labels and serial numbers.
+•	Connected via a wired data link to AP3 and sharing the same power source as AP3.
+•	Signals flows through AP3 → AP1 → Main Switch → Siemens PLC.
+ 
+Fig. 14 Image of Bar Code reader
+3.9 Proximity Sensors:
+•	Monitor the occupancy of storage racks.
+•	Connected to IO modules (S7, S8, S9), which have: 
+•	Each module has 8 ports, with 2 ports available in each of them.
+•	Daisy-chained connections between modules for streamlined data flow.
+•	The first IO module S7 connects to AP2, then via AP1 to the Main Switch and Siemens PLC.
+ 
+Fig. 15 Image of Proximity Sensors
+
+
+ 
+Fig.16 Image of I/O Model connected with Proximity sensors

@@ -1,0 +1,4 @@
+readStartTime,IOL_Master_1,IOL_Master_2,IOL_Master_3,MV540,RFID_1,RFID_2,Cognex_Camera,EdgePC,PLC_Principal,PLC_CNC,CNC,SWITCH
+1793199804085,True,True,True,True,True,True,True,False,False,False,False,False
+1793199808944,True,True,True,True,True,True,True,False,False,False,False,False
+1793199813957,True,True,True,True,True,True,True,True,True,False,False,True
